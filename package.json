@@ -1,0 +1,17 @@
+{
+  "name": "jarvis-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JARVIS Android wrapper built with Capacitor",
+  "scripts": {
+    "android:add": "cap add android",
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/core": "^6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.1"
+  }
+}
