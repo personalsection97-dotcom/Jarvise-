@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title data-id="th-modified">J.A.R.V.I.S. - True Ladies Voice Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+        body {
+            background: #0d0415;
+            background-image: radial-gradient(circle at center, #260a38 0%, #0d0415 100%);
+            color: #ff88dd;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px;
+            text-align: center;
+        }
+        .top-bar {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 102, 204, 0.25);
+            padding-bottom: 8px;
+        }
+        h1 {
+            font-size: 20px;
+            letter-spacing: 3px;
+            color: #ff66cc;
+            text-shadow: 0 0 12px #ff66cc;
+        }
+        .custom-btn {
+            background: rgba(255, 102, 204, 0.22);
+            border: 1px solid #ff66cc;
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        #status-box {
+            background: rgba(255, 102, 204, 0.14);
+            border: 1px solid #ff66cc;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            color: #ffffff;
+            margin: 6px 0;
+        }
+        #live-hear {
+            font-size: 11.5px;
+            color: #00f3ff;
+            min-height: 16px;
+            font-style: italic;
+        }
+        #reactor-orb {
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            border: 5px solid #ff2a55;
+            background: radial-gradient(circle, #ff66cc 0%, #660033 100%);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 30px #ff2a55;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin: 8px 0;
+            transition: all 0.4s;
+        }
+        #reactor-orb.unlocked {
+            border-color: #00f3ff;
+            background: radial-gradient(circle, #ff88dd 0%, #330044 100%);
+            box-shadow: 0 0 40px #ff66cc;
+        }
+        #chat-box {
+            width: 100%;
+            max-width: 440px;
+            height: 145px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 102, 204, 0.4);
+            border-radius: 12px;
+            padding: 12px;
+            overflow-y: auto;
+            text-align: left;
+            font-size: 14px;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+        .input-bar {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+            max-width: 440px;
+            margin-top: 8px;
+        }
+        input {
+            flex: 1;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #ff66cc;
+            background: #1d082b;
+            color: #ffffff;
+            font-size: 13px;
+        }
+        button.action-btn {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: none;
+            background: #ff66cc;
+            color: #12021a;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .quick-tools {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+            max-width: 440px;
+            margin-top: 8px;
+        }
+        .quick-tools button {
+            flex: 1;
+            padding: 8px 4px;
+            background: rgba(255, 102, 204, 0.2);
+            border: 1px solid #ff66cc;
+            color: #ff99dd;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Custom Settings Modal */
+        #custom-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(10, 2, 18, 0.97);
+            z-index: 999;
+            padding: 18px;
+            overflow-y: auto;
+            text-align: left;
+        }
+        .modal-box {
+            max-width: 440px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ff66cc;
+            padding-bottom: 10px;
+        }
+        .card {
+            background: rgba(255, 102, 204, 0.09);
+            border: 1px solid rgba(255, 102, 204, 0.4);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .card-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #ff88dd;
+        }
+        .card-desc {
+            font-size: 12px;
+            color: #ddbbdd;
+            line-height: 1.4;
+        }
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13.5px;
+            color: #ffffff;
+            font-weight: 500;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 25px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #442255;
+            transition: .3s;
+            border-radius: 25px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 19px; width: 19px;
+            left: 3px; bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: #ff66cc; }
+        input:checked + .slider:before { transform: translateX(21px); }
+    </style>
+<meta property="og:title" content="J.A.R.V.I.S. - True Ladies Voice Edition" data-id="th-modified" ><meta name="description" content="jarvis_ladies_voice_fixed" data-id="th-modified" ><meta property="og:description" content="jarvis_ladies_voice_fixed" data-id="th-modified" ><meta property="og:image" content="https://tiiny.host/assets/logo-purple-bg.png" data-id="th-modified" ><meta property="og:image:width" content="1501" data-id="th-modified" ><meta property="og:image:height" content="1501" data-id="th-modified" ><meta property="og:image:type" content="image/png" data-id="th-modified" ><meta property="og:url" content="https://brown-glad-53.tiiny.site/" data-id="th-modified" ><meta property="og:type" content="website" data-id="th-modified" ><script defer data-domain="brown-glad-53.tiiny.site" src="https://analytics.tiiny.net/js/plausible.js"></script><script type="text/javascript" src="https://tiiny.host/ad-script.js"></script></head>
+<body>
+
+    <div class="top-bar">
+        <h1>J.A.R.V.I.S.</h1>
+        <button class="custom-btn" type="button" onclick="openCustomModal()">⚙️ কাস্টম সেটিংস</button>
+    </div>
+
+    <div>
+        <div id="status-box">🔴 লকড: আনলক করতে বলুন বা লিখুন</div>
+        <div id="live-hear"></div>
+    </div>
+
+    <div id="reactor-orb" onclick="handleOrbClick()">
+        <span style="font-size: 28px;">💎</span>
+        <span id="orb-label">LOCKED</span>
+    </div>
+
+    <div id="chat-box">
+        <b>হ্যালো স্যার,</b><br>
+        এখন আসল মেয়েলি কণ্ঠ (Ladies Voice) ফিক্স করে দেওয়া হয়েছে! মাঝখানের গোলকটিতে টাচ করে ভয়েস শুনে দেখুন।<br>
+        ওপরের <b>⚙️ কাস্টম সেটিংস</b> থেকে সিক্রেট কোড, নামে ডাকা ও মাইক্রোফোন পারমিশন কাস্টমাইজ করতে পারবেন।
+    </div>
+
+    <!-- Command Input -->
+    <div class="input-bar">
+        <input type="text" id="cmd-input" placeholder="এখানে লিখুন বা কীবোর্ডের 🎤 মাইক চেপে বলুন..." onkeypress="if(event.key==='Enter') sendCmd()">
+        <button class="action-btn" type="button" onclick="sendCmd()">SEND</button>
+    </div>
+
+    <!-- All Ready Tools -->
+    <div class="quick-tools">
+        <button type="button" onclick="toggleApiBox()">🔑 API Key</button>
+        <button type="button" onclick="toggleContactBox()">📞 কন্টাক্ট</button>
+        <button type="button" onclick="getLocation()">📍 লোকেশন</button>
+        <button type="button" onclick="document.getElementById('cam-input').click()">📷 ছবি স্ক্যান</button>
+    </div>
+    <input type="file" id="cam-input" accept="image/*" capture="environment" style="display:none" onchange="scanPhoto(event)">
+
+    <!-- API Key Box -->
+    <div class="input-bar" id="api-box" style="display:none;">
+        <input type="password" id="api-input" placeholder="Gemini API Key এখানে পেস্ট করুন...">
+        <button class="action-btn" type="button" onclick="saveApi()">SAVE</button>
+    </div>
+
+    <!-- Contact Saver Box -->
+    <div class="input-bar" id="contact-box" style="display:none;">
+        <input type="text" id="c-name" placeholder="নাম (যেমন: মা)">
+        <input type="tel" id="c-num" placeholder="নম্বর (017...)">
+        <button class="action-btn" type="button" onclick="saveContact()">ADD</button>
+    </div>
+
+    <!-- Custom Settings Modal -->
+    <div id="custom-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 style="font-size:17px; color:#ff66cc;">⚙️ কাস্টম সেটিংস</h2>
+                <button class="action-btn" type="button" onclick="saveCustomModal()">✓ সেভ করুন</button>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🔐 সিক্রেট কোড ও নামে ডাকা</div>
+                <div class="card-desc">১. জার্ভিস আনলক করার সিক্রেট কোড লিখুন:</div>
+                <input type="text" id="set-secret-code" placeholder="যেমন: jarvis its jewel">
+
+                <div class="card-desc" style="margin-top:4px;">২. জার্ভিস আপনাকে কী নামে ডাকবে তা লিখুন:</div>
+                <input type="text" id="set-call-name" placeholder="যেমন: স্যার বা স্যার জুয়েল">
+            </div>
+
+            <div class="card">
+                <div class="card-title">🎙️ মাইক্রোফোন পারমিশন কন্ট্রোল</div>
+                <div class="toggle-row">
+                    <span>সরাসরি মাইক্রোফোন পারমিশন (Allow)</span>
+                    <label class="switch">
+                        <input type="checkbox" id="set-mic-perm">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="card-desc">
+                    • <b>OFF থাকলে:</b> ব্রাউজার পারমিশন ছাড়াই ফোনের কীবোর্ডের 🎤 মাইক বা টাইপ করে চলবে।<br>
+                    • <b>ON করলে:</b> মাঝখানের গোলকে টাচ করলে সরাসরি ব্রাউজার মাইক্রোফোন পারমিশন চাইবে ও হ্যান্ডস-ফ্রি চলবে।
+                </div>
+                <button class="action-btn" type="button" style="background:#ffaa00; color:#000; margin-top:4px;" onclick="testAndRequestMic()">🎙️ এখনই মাইক্রোফোন পারমিশন চেক / Allow করুন</button>
+                <div id="mic-perm-status" class="card-desc" style="color:#00f3ff;"></div>
+            </div>
+
+            <button class="action-btn" type="button" style="padding:12px; font-size:14px;" onclick="saveCustomModal()">💾 পরিবর্তনগুলো সেভ করে ফিরে যান</button>
+        </div>
+    </div>
+
+    <script>
+        const statusBox = document.getElementById('status-box');
+        const liveHear = document.getElementById('live-hear');
+        const orb = document.getElementById('reactor-orb');
+        const orbLabel = document.getElementById('orb-label');
+        const chatBox = document.getElementById('chat-box');
+        const cmdInput = document.getElementById('cmd-input');
+
+        let userSettings = JSON.parse(localStorage.getItem('jarvis_user_custom_3') || JSON.stringify({
+            secretCode: "jarvis its jewel",
+            callName: "স্যার",
+            micAllowed: false
+        }));
+
+        let GEMINI_KEY = localStorage.getItem('jarvis_key_simple') || "";
+        let contacts = JSON.parse(localStorage.getItem('jarvis_contacts_simple') || "{}");
+        let isUnlocked = false;
+        let isListening = false;
+        let isSpeaking = false;
+        let recognition = null;
+        let cachedVoices = [];
+
+        // Preload voices asynchronously so Android Chrome loads the female voice list properly
+        function loadVoicesList() {
+            if (window.speechSynthesis) {
+                cachedVoices = window.speechSynthesis.getVoices();
+            }
+        }
+        loadVoicesList();
+        if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoicesList;
+        }
+
+        function refreshStatusUI() {
+            if (isUnlocked) {
+                orb.classList.add('unlocked');
+                orbLabel.innerText = userSettings.micAllowed ? "LISTENING" : "ONLINE";
+                statusBox.innerText = `🟢 আনলকড! আপনার সেবায় প্রস্তুত ${userSettings.callName}`;
+            } else {
+                orb.classList.remove('unlocked');
+                orbLabel.innerText = userSettings.micAllowed ? "TAP MIC" : "LOCKED";
+                statusBox.innerText = `🔴 লকড: বলুন বা লিখুন "${userSettings.secretCode}"`;
+            }
+        }
+        refreshStatusUI();
+
+        function openCustomModal() {
+            document.getElementById('set-secret-code').value = userSettings.secretCode;
+            document.getElementById('set-call-name').value = userSettings.callName;
+            document.getElementById('set-mic-perm').checked = userSettings.micAllowed;
+            document.getElementById('mic-perm-status').innerText = "";
+            document.getElementById('custom-modal').style.display = "block";
+        }
+
+        async function testAndRequestMic() {
+            const stat = document.getElementById('mic-perm-status');
+            stat.innerText = "মাইক্রোফোন পারমিশন চাওয়া হচ্ছে...";
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                stream.getTracks().forEach(t => t.stop());
+                document.getElementById('set-mic-perm').checked = true;
+                stat.innerText = "✅ মাইক্রোফোন পারমিশন Allow হয়েছে! এখন সেভ করুন।";
+            } catch (err) {
+                stat.innerText = "❌ ব্রাউজার থেকে মাইক্রোফোন ব্লক করা আছে! ওপরে তালা (🔒) আইকনে গিয়ে Allow করুন।";
+            }
+        }
+
+        function saveCustomModal() {
+            const newCode = document.getElementById('set-secret-code').value.trim();
+            const newName = document.getElementById('set-call-name').value.trim();
+            const newMic = document.getElementById('set-mic-perm').checked;
+
+            if (newCode) userSettings.secretCode = newCode;
+            if (newName) userSettings.callName = newName;
+            userSettings.micAllowed = newMic;
+
+            if (!newMic && recognition && isListening) {
+                isListening = false;
+                try { recognition.stop(); } catch (e) {}
+                liveHear.innerText = "";
+            }
+
+            localStorage.setItem('jarvis_user_custom_3', JSON.stringify(userSettings));
+            document.getElementById('custom-modal').style.display = "none";
+            refreshStatusUI();
+            speakLadies(`কাস্টম সেটিংস সেভ হয়েছে ${userSettings.callName}!`);
+        }
+
+        function handleOrbClick() {
+            if (userSettings.micAllowed) {
+                startDirectMic();
+            } else {
+                cmdInput.focus();
+                if (!isUnlocked) {
+                    speakLadies(`হ্যালো ${userSettings.callName}! আনলক করতে নিচের বক্সে বলুন বা লিখুন, ${userSettings.secretCode}`);
+                } else {
+                    speakLadies(`জি ${userSettings.callName}, বলুন আমি আপনার জন্য কী করতে পারি?`);
+                }
+            }
+        }
+
+        function startDirectMic() {
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) {
+                alert("এই ব্রাউজারে সরাসরি মাইক সাপোর্ট নেই। কাস্টম সেটিংস থেকে মাইক্রোফোন অফ করে কীবোর্ডের মাইক ব্যবহার করুন।");
+                return;
+            }
+            if (isListening) {
+                speakLadies(isUnlocked ? `আমি শুনছি ${userSettings.callName}, বলুন!` : `আনলক করতে বলুন, ${userSettings.secretCode}`);
+                return;
+            }
+
+            recognition = new SpeechRec();
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.lang = 'bn-BD';
+
+            recognition.onstart = () => {
+                isListening = true;
+                refreshStatusUI();
+                liveHear.innerText = "🎤 মাইক্রোফোন চালু হয়েছে, কথা বলুন...";
+            };
+
+            recognition.onresult = (event) => {
+                if (isSpeaking) return;
+                const res = event.results[event.results.length - 1];
+                liveHear.innerText = "শুনছি: " + res[0].transcript;
+                if (res.isFinal) {
+                    liveHear.innerText = "";
+                    handleUserInput(res[0].transcript.trim());
+                }
+            };
+
+            recognition.onerror = (e) => {
+                isListening = false;
+                refreshStatusUI();
+                liveHear.innerText = "⚠️ মাইক এরর (" + e.error + ") - কাস্টম সেটিংস থেকে পারমিশন চেক করুন";
+            };
+
+            recognition.onend = () => {
+                if (isListening && userSettings.micAllowed) {
+                    try { recognition.start(); } catch (e) {}
+                }
+            };
+
+            recognition.start();
+            speakLadies(`হ্যালো ${userSettings.callName}! আমি শুনছি। আনলক করতে বলুন, ${userSettings.secretCode}`);
+        }
+
+        // ============================================================
+        // TRUE LADIES VOICE ENGINE (AVOIDS MALE DEFAULT VOICE ON ANDROID)
+        // ============================================================
+        function speakLadies(text) {
+            chatBox.innerHTML = `<b>J.A.R.V.I.S.:</b> ${text}`;
+            if (!window.speechSynthesis) return;
+
+            isSpeaking = true;
+            window.speechSynthesis.cancel();
+
+            const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
+            const bnVoices = voices.filter(v => v.lang.toLowerCase().includes('bn'));
+
+            // Explicitly exclude known Android male Bangla voice codes (bn-in-x-bnm, bn-bd-x-ban, male)
+            let selectedVoice = bnVoices.find(v => {
+                const n = v.name.toLowerCase();
+                return n.includes('female') || n.includes('bnf') || n.includes('bdf') || n.includes('woman') || n.includes('girl');
+            });
+
+            // If no explicit 'female' tag found, pick any Bangla voice that does NOT have 'male' or 'bnm'
+            if (!selectedVoice && bnVoices.length > 0) {
+                selectedVoice = bnVoices.find(v => {
+                    const n = v.name.toLowerCase();
+                    return !n.includes('male') && !n.includes('bnm') && !n.includes('man');
+                }) || bnVoices[bnVoices.length - 1];
+            }
+
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.lang = selectedVoice ? selectedVoice.lang : 'bn-IN';
+            if (selectedVoice) {
+                msg.voice = selectedVoice;
+            }
+            // High feminine pitch & soft sweet cadence
+            msg.pitch = 1.42;
+            msg.rate = 0.96;
+
+            msg.onend = () => { isSpeaking = false; };
+            msg.onerror = () => { isSpeaking = false; };
+            window.speechSynthesis.speak(msg);
+        }
+
+        function toggleApiBox() {
+            const box = document.getElementById('api-box');
+            box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+        }
+        function saveApi() {
+            const val = document.getElementById('api-input').value.trim();
+            if (val) {
+                localStorage.setItem('jarvis_key_simple', val);
+                GEMINI_KEY = val;
+                document.getElementById('api-box').style.display = 'none';
+                speakLadies(`এপিআই কী সেভ হয়েছে ${userSettings.callName}! এখন সব প্রশ্নের উত্তর দিতে পারব।`);
+            }
+        }
+
+        function toggleContactBox() {
+            const box = document.getElementById('contact-box');
+            box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+        }
+        function saveContact() {
+            const name = document.getElementById('c-name').value.trim().toLowerCase();
+            let num = document.getElementById('c-num').value.trim().replace(/\s+/g, '');
+            if (name && num) {
+                if (num.startsWith("01")) num = "+88" + num;
+                contacts[name] = num;
+                localStorage.setItem('jarvis_contacts_simple', JSON.stringify(contacts));
+                document.getElementById('contact-box').style.display = 'none';
+                speakLadies(`${name}-এর নম্বর সেভ করেছি ${userSettings.callName}।`);
+            }
+        }
+
+        function sendCmd() {
+            const val = cmdInput.value.trim();
+            if (val) {
+                cmdInput.value = "";
+                handleUserInput(val);
+            }
+        }
+
+        function checkUnlockMatch(spokenLower) {
+            const customCode = userSettings.secretCode.toLowerCase();
+            if (spokenLower.includes(customCode)) return true;
+
+            if (customCode === "jarvis its jewel") {
+                const jarvisVariants = ["jarvis", "jarvise", "service", "জার্ভিস", "জারভিস", "সার্ভিস"];
+                const jewelVariants = ["jewel", "juel", "জুয়েল", "জুয়েল"];
+                const hasJarvis = jarvisVariants.some(w => spokenLower.includes(w));
+                const hasJewel = jewelVariants.some(w => spokenLower.includes(w));
+                return (hasJarvis && hasJewel);
+            }
+            return false;
+        }
+
+        async function handleUserInput(rawText) {
+            const text = rawText.toLowerCase();
+            chatBox.innerHTML = `<b>${userSettings.callName}:</b> ${rawText}<br><i>দেখছি ${userSettings.callName}...</i>`;
+
+            if (!isUnlocked) {
+                if (checkUnlockMatch(text)) {
+                    isUnlocked = true;
+                    refreshStatusUI();
+                    speakLadies(`হ্যালো ${userSettings.callName}! কেমন আছেন আপনি? বলুন আজ আপনার জন্য কী করতে পারি?`);
+                } else {
+                    speakLadies(`সিস্টেম লক করা আছে ${userSettings.callName}। আনলক করতে বলুন বা লিখুন, ${userSettings.secretCode}`);
+                }
+                return;
+            }
+
+            if (text.includes("লক করো") || text.includes("lock")) {
+                isUnlocked = false;
+                refreshStatusUI();
+                speakLadies(`সিস্টেম লক করে দিলাম ${userSettings.callName}।`);
+                return;
+            }
+
+            let foundNum = null;
+            const digits = text.replace(/[^0-9+]/g, '');
+            if (digits.length >= 10) foundNum = digits.startsWith("01") ? "+88" + digits : digits;
+            for (let name in contacts) {
+                if (text.includes(name)) foundNum = contacts[name];
+            }
+
+            if (text.includes("হোয়াটসঅ্যাপ") || text.includes("হোয়াটসঅ্যাপ") || text.includes("whatsapp")) {
+                speakLadies(`হোয়াটসঅ্যাপ ওপেন করছি ${userSettings.callName}।`);
+                window.location.href = foundNum ? `https://wa.me/${foundNum.replace("+", "")}` : "whatsapp://";
+            }
+            else if (text.includes("ইমো") || text.includes("ইমু") || text.includes("imo")) {
+                speakLadies(`ইমো ওপেন করছি ${userSettings.callName}।`);
+                window.location.href = "imo://";
+            }
+            else if (text.includes("কল") || text.includes("call")) {
+                speakLadies(`কল লাগাচ্ছি ${userSettings.callName}।`);
+                window.location.href = foundNum ? `tel:${foundNum}` : "tel:";
+            }
+            else if (text.includes("এসএমএস") || text.includes("মেসেজ") || text.includes("sms")) {
+                speakLadies(`মেসেজ অপশন খুলছি ${userSettings.callName}।`);
+                window.location.href = foundNum ? `sms:${foundNum}` : "sms:";
+            }
+            else if (text.includes("ইউটিউব") || text.includes("youtube") || text.includes("গান")) {
+                let q = text.replace("ইউটিউব", "").replace("ইউটিউবে", "").replace("গান চালাও", "").trim();
+                speakLadies(`ইউটিউব চালু করছি ${userSettings.callName}।`);
+                window.open(q ? `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}` : "https://www.youtube.com", "_blank");
+            }
+            else if (text.includes("গুগল") || text.includes("google") || text.includes("সার্চ")) {
+                let q = text.replace("গুগল", "").replace("গুগলে", "").replace("সার্চ করো", "").trim();
+                speakLadies(`গুগলে খুঁজছি ${userSettings.callName}।`);
+                window.open(q ? `https://www.google.com/search?q=${encodeURIComponent(q)}` : "https://www.google.com", "_blank");
+            }
+            else if (text.includes("সময়") || text.includes("কয়টা বাজে") || text.includes("কয়টা বাজে") || text.includes("time")) {
+                const time = new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+                speakLadies(`${userSettings.callName}, এখন সময় ${time}`);
+            }
+            else {
+                if (!GEMINI_KEY) {
+                    speakLadies(`${userSettings.callName}, সব প্রশ্নের উত্তর পেতে নিচের API Key বাটনে চেপে আপনার ফ্রি জেমিনি কী সেভ করুন।`);
+                    return;
+                }
+                try {
+                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_KEY}`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: `তুমি জুয়েলের খুব মিষ্টি, আন্তরিক ও যত্নশীল মেয়েলি কণ্ঠের পার্সোনাল AI অ্যাসিস্ট্যান্ট। জুয়েলকে সবসময় '${userSettings.callName}' বলে সম্বোধন করে নিচের প্রশ্নটির উত্তর স্পষ্ট ও মিষ্টি বাংলায় সংক্ষেপে (২-৩ বাক্যে) দাও: ${rawText}` }] }]
+                        })
+                    });
+                    const data = await res.json();
+                    if (data.candidates && data.candidates[0].content) {
+                        speakLadies(data.candidates[0].content.parts[0].text);
+                    } else {
+                        speakLadies(`${userSettings.callName}, সার্ভারে সংযোগ পেতে সমস্যা হচ্ছে।`);
+                    }
+                } catch (e) {
+                    speakLadies(`${userSettings.callName}, ইন্টারনেট সংযোগ চেক করুন।`);
+                }
+            }
+        }
+
+        function getLocation() {
+            speakLadies(`${userSettings.callName}, আপনার লোকেশন ম্যাপে দেখাচ্ছি।`);
+            navigator.geolocation.getCurrentPosition(
+                (p) => window.open(`https://www.google.com/maps?q=${p.coords.latitude},${p.coords.longitude}`, "_blank"),
+                () => speakLadies(`${userSettings.callName}, ফোনের জিপিএস বা লোকেশন অন করুন।`)
+            );
+        }
+
+        async function scanPhoto(e) {
+            const file = e.target.files[0];
+            if (!file || !GEMINI_KEY) {
+                speakLadies(`${userSettings.callName}, ছবি স্ক্যান করতে আগে API Key সেভ করুন।`);
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = async function(ev) {
+                const base64 = ev.target.result.split(',')[1];
+                speakLadies(`ছবিটি দেখছি ${userSettings.callName}...`);
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_KEY}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: `জুয়েলকে '${userSettings.callName}' বলে সম্বোধন করে এই ছবিতে কী আছে তা মিষ্টি বাংলায় সংক্ষেপে বলো।` }, { inlineData: { mimeType: file.type, data: base64 } }] }]
+                    })
+                });
+                const data = await res.json();
+                if (data.candidates) speakLadies(data.candidates[0].content.parts[0].text);
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+</body>
+</html>
